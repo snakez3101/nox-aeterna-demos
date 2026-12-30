@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} — NOX AETERNA GROUP LLC</title>
+<style>
+:root{{--ink:#12263a;--muted:#5b7083;--teal:#0b7a6b;--teal2:#0a5c51;--amber:#c47f00;--bg:#f2f6f7;--card:#ffffff;--line:#d5e0e6}}
+*{{box-sizing:border-box}}
+body{{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}}
+header{{background:var(--ink);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}}
+header .brand{{font-weight:700;letter-spacing:.02em}}
+header .tag{{font-size:12px;background:#1f3d57;padding:3px 8px;border-radius:99px;color:#b9d7e8}}
+header .who{{margin-left:auto;font-size:13px;color:#b9d7e8}}
+.wrap{{max-width:920px;margin:0 auto;padding:18px 16px 80px}}
+.card{{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:14px 0;box-shadow:0 1px 2px rgba(16,42,64,.06)}}
+h1{{font-size:24px;line-height:1.2;margin:6px 0 8px}}
+h2{{font-size:18px;margin:0 0 10px}}
+p{{margin:8px 0}}
+.muted{{color:var(--muted);font-size:14px}}
+.hud{{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:10px}}
+.hud .pill{{background:#e6f3f0;color:var(--teal2);border-radius:99px;padding:4px 10px;font-size:13px;font-weight:600}}
+.bar{{height:8px;background:#e2ebef;border-radius:99px;overflow:hidden;margin:6px 0 14px}}
+.bar>i{{display:block;height:100%;background:var(--teal);width:0%;transition:width .3s}}
+button{{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:10px 16px;background:var(--teal);color:#fff;font-weight:600}}
+button.secondary{{background:#fff;color:var(--ink);border:1px solid var(--line)}}
+button:disabled{{opacity:.5;cursor:default}}
+.banner{{background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:10px 12px;font-size:13px;color:#6b4b00;margin-bottom:12px}}
+.opt{{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);margin:8px 0;padding:12px 14px;border-radius:10px;font-weight:500}}
+.opt:hover{{border-color:var(--teal)}}
+.opt.correct{{background:#e6f3f0;border-color:var(--teal);color:var(--teal2)}}
+.opt.wrong{{background:#fdecea;border-color:#c0392b;color:#7b241c}}
+.fb{{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:14px}}
+.fb.ok{{background:#e6f3f0;color:#0a5c51}}
+.fb.no{{background:#fdecea;color:#7b241c}}
+.avatar{{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:#dcecf0;font-weight:700;color:var(--ink);font-size:18px}}
+nav.tabs{{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}}
+nav.tabs button{{background:#fff;color:var(--ink);border:1px solid var(--line);padding:7px 12px;font-size:13px}}
+nav.tabs button.active{{background:var(--ink);color:#fff;border-color:var(--ink)}}
+nav.tabs button.done::after{{content:" ✓"}}
+.transcript{{background:#f7fafb;border:1px dashed var(--line);border-radius:8px;padding:10px;font-size:13px;color:var(--muted)}}
+footer{{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:8px 16px;font-size:12px;color:var(--muted);display:flex;gap:12px;justify-content:space-between}}
+input[type=range]{{width:100%}}
+@media (max-width:600px){{h1{{font-size:20px}}}}
+</style>
+</head>
+<body>
+<header>
+  <span class="brand">NOX AETERNA GROUP LLC · Demo interactiva</span>
+  <span class="tag">{tag}</span>
+  <span class="who">82 / 100</span>
+</header>
+<div class="wrap" id="app"></div>
+<footer><span>NOX AETERNA GROUP LLC — hello@noxaeterna.com</span><span>Demostración · datos ficticios</span></footer>
+<script>
+const COURSE = {"title": "Prevención de riesgos laborales en la inspección del trabajo", "subtitle": "Curso virtual interactivo · 4 misiones · evaluación con retroalimentación automática", "tag": "SCORM 1.2 · Moodle", "missions": [{"id": 1, "title": "Misión 1 · Preparar la visita", "scenes": ["Llega una denuncia por una posible exposición a un agente químico en una planta de fabricación. Recibes el expediente: datos incompletos, dos actas anteriores y el plano de la zona de producción.", "Antes de acudir debes comprobar la competencia de la inspección, los equipos de protección disponibles y el plan de seguridad de la empresa. Un expediente incompleto no se completa solo: identifica lo que falta.", "Decisión práctica: ¿qué haces primero? Revisa las opciones y elige la más adecuada."], "quiz": [{"q": "Antes de una visita por exposición a un agente químico, ¿qué debes verificar primero?", "opts": ["Que el expediente contenga la competencia de la inspección y los datos de seguridad de la empresa", "Que la empresa tenga un plan de marketing", "Que el denunciante haya firmado un contrato", "Que el expediente esté en inglés"], "answer": 0, "fb": "La base legal de la actuación y la información de seguridad son la prioridad. Sin ellas la visita puede ser improcedente o insegura."}, {"q": "El expediente no incluye el plan de seguridad de la empresa. ¿Qué haces?", "opts": ["Lo ignoro y voy igualmente", "Lo solicito a la empresa antes de la visita", "Lo redacto yo mismo", "Lo publico en la web"], "answer": 1, "fb": "Solicitarlo antes evita riesgos y documenta la diligencia."}]}, {"id": 2, "title": "Misión 2 · Observar la situación", "scenes": ["En la planta observas un trabajador sin protección respiratoria junto a un depósito abierto. La empresa afirma que el producto «no es peligroso».", "Debes contrastar la etiqueta y la ficha de datos de seguridad con lo que ves. Registra los hechos que observes y las evidencias que recojas.", "La observación directa y documentada es la base de cualquier medida."], "quiz": [{"q": "La empresa afirma que el producto no es peligroso. ¿Cómo lo verificas?", "opts": ["Preguntando a un compañero", "Contrastando la etiqueta y la ficha de datos de seguridad con lo observado", "Mirando el color del envase", "Consultando la web del proveedor"], "answer": 1, "fb": "La etiqueta y la ficha de datos de seguridad son la referencia técnica."}, {"q": "¿Qué debe contener el registro de la observación?", "opts": ["Solo la hora", "Los hechos observados, las evidencias y las circunstancias", "El nombre de tu jefe", "La opinión pública"], "answer": 1, "fb": "Hechos, evidencias y circunstancias permiten después fundamentar la decisión."}]}, {"id": 3, "title": "Misión 3 · Decidir y registrar", "scenes": ["La falta de protección respiratoria puede causar daño grave e inminente. Las medidas disponibles son: requisa inmediata de la actividad, requerimiento de medidas con plazo, o informe sin medida.", "Debes elegir la medida adecuada, motivarla y registrar la actuación.", "Cada decisión exige coherencia entre el hecho, la norma y la medida."], "quiz": [{"q": "Existe exposición sin protección con daño grave e inminente. ¿Qué medida procede de inmediato?", "opts": ["Archivar el expediente", "La medida de requisa y paralización de la actividad", "Solicitar un plan de vacaciones", "Un informe sin medida"], "answer": 1, "fb": "El riesgo grave e inminente exige la adopción inmediata de la medida prevista."}, {"q": "¿Qué debe contener el acta de registro?", "opts": ["Descripción de hechos, medidas adoptadas y fundamento", "Solo la firma", "El presupuesto de la empresa", "Un resumen de prensa"], "answer": 0, "fb": "El acta debe ser clara, motivada y verificable."}]}, {"id": 4, "title": "Misión 4 · Cerrar y derivar", "scenes": ["Tras la medida, la empresa debe presentar un plan de corrección. Valoras el plazo, haces seguimiento y decides si hay derivación a la autoridad sanitaria.", "El cierre documenta la verificación efectiva de las medidas y, en su caso, la derivación.", "El curso termina con la evaluación final."], "quiz": [{"q": "La empresa presenta un plan con plazo razonable. ¿Qué haces?", "opts": ["Lo acepto sin verificación", "Fijo un plazo, hago seguimiento y verifico su cumplimiento", "Archivo el expediente", "Lo dejo en la mesa"], "answer": 1, "fb": "El seguimiento y la verificación son parte de la actuación."}, {"q": "¿Cuándo procede la derivación a otra autoridad?", "opts": ["Cuando un riesgo excede la competencia de la inspección", "Siempre", "Solo si lo pide la empresa", "Nunca"], "answer": 0, "fb": "La derivación procede cuando la materia excede la competencia de la inspección."}]}], "final": [{"q": "¿Cuál es el primer paso ante una denuncia de exposición a un riesgo químico?", "opts": ["Acudir de inmediato sin más información", "Verificar competencia, expediente y datos de seguridad", "Pedir una vacación", "Contratar un experto"], "answer": 1, "fb": "La base legal y la información de seguridad son el punto de partida."}, {"q": "¿Qué documento exige el registro de la actuación?", "opts": ["El acta con hechos, medidas y fundamento", "Un correo informal", "Una foto sola", "Un presupuesto"], "answer": 0, "fb": "El acta motivada es el registro oficial."}, {"q": "Ante un riesgo grave e inminente, ¿qué medida procede?", "opts": ["Otra visita en un año", "La medida de requisa o paralización, si procede, de manera inmediata", "Una recomendación informal", "Ninguna"], "answer": 1, "fb": "El riesgo grave e inminente exige respuesta inmediata."}]};
+let state = {{screen:'start', mission:0, q:0, points:0, answers:{{}}, tab:'inicio', started:false}};
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]));
+
+function render(){
+  const C=COURSE;
+  const done = Object.keys(state.answers).length;
+  const total = C.missions.reduce((a,m)=>a+m.quiz.length,0);
+  const pct = Math.min(100, Math.round(done/total*100));
+  let h='';
+  if(state.screen==='start'){
+    h=`<div class="card"><h1>${esc(C.title)}</h1><p class="muted">${esc(C.subtitle)}</p>
+    <div class="banner">Demostración interactiva · recurso de NOX AETERNA GROUP LLC · datos ficticios. Sin registro previo.</div>
+    <p>Este curso muestra el enfoque propuesto: aprendizaje mediante casos, misiones gamificadas, evaluación con retroalimentación automática y accesibilidad.</p>
+    <button onclick="start()">Comenzar</button></div>`;
+  } else if(state.screen==='hub'){
+    h=`<div class="card"><h1>${esc(C.title)}</h1>
+    <div class="hud"><span class="pill">Puntos: ${state.points}</span><span class="pill">Avance: ${pct}%</span><span class="pill">Misiones: ${C.missions.length}</span></div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <p class="muted">Selecciona una misión.</p>`;
+    C.missions.forEach((m,i)=>{
+      const doneM = m.quiz.every((q,qi)=>state.answers[i+'-'+qi]!==undefined);
+      h+=`<button class="secondary" style="margin:6px 6px 0 0" onclick="openMission(${i})">${esc(m.title)}${doneM?' ✓':''}</button>`;
+    });
+    h+=`<div style="margin-top:16px"><button onclick="finish()">Evaluación final</button></div></div>`;
+  } else if(state.screen==='lesson'){
+    const m=C.missions[state.mission]; const q=m.quiz[state.q]; const key=state.mission+'-'+state.q;
+    const ans=state.answers[key];
+    h=`<div class="card"><div class="hud"><span class="pill">${esc(m.title)}</span><span class="pill">Pregunta ${state.q+1}/${m.quiz.length}</span><span class="pill">Puntos: ${state.points}</span></div>
+    <div class="bar"><i style="width:${Math.round((state.q)/m.quiz.length*100)}%"></i></div>`;
+    if(state.q===0 && ans===undefined){
+      m.scenes.forEach((s,i)=>h+=`<p>${esc(s)}</p>`);
+    }
+    h+=`<p><strong>${esc(q.q)}</strong></p>`;
+    q.opts.forEach((o,oi)=>{
+      let cls='opt';
+      if(ans!==undefined){ if(oi===q.answer) cls+=' correct'; else if(oi===ans) cls+=' wrong'; }
+      h+=`<button class="${cls}" onclick="answer(${oi})">${esc(o)}</button>`;
+    });
+    if(ans!==undefined){
+      const ok = ans===q.answer;
+      h+=`<div class="fb ${ok?'ok':'no'}"><strong>${ok?'Correcto.':'Respuesta incorrecta.'}</strong> ${esc(q.fb)}</div>
+      <div style="margin-top:12px"><button onclick="nextQ()">${state.q<m.quiz.length-1?'Siguiente':'volver a las misiones'}</button></div>`;
+    }
+    h+=`</div>`;
+  } else if(state.screen==='end'){
+    h=`<div class="card"><h1>Evaluación final — demostración</h1>
+    <div class="hud"><span class="pill">Puntos: ${state.points}</span></div>
+    <p class="muted">En el curso completo la evaluación final tiene al menos 40 preguntas y reporta avance, finalización, nota y tiempo al LMS (SCORM 1.2 / 2004).</p>`;
+    C.final.forEach((q,qi)=>{
+      h+=`<div style="margin:12px 0"><p><strong>${qi+1}. ${esc(q.q)}</strong></p>`;
+      q.opts.forEach((o,oi)=>h+=`<button class="opt" onclick="this.className='opt ${oi===q.answer?'correct':'wrong'}'">${esc(o)}</button>`);
+      h+=`<p class="muted">Respuesta: ${esc(q.opts[q.answer])}. ${esc(q.fb)}</p></div>`;
+    });
+    h+=`<button onclick="reset()">Reiniciar demostración</button></div>`;
+  }
+  app.innerHTML=h;
+}
+const eng = render;
+function start(){ state.started=true; state.screen='hub'; eng(); }
+function openMission(i){ state.mission=i; state.q=0; state.screen='lesson'; eng(); }
+function answer(optIdx){ const m=COURSE.missions[state.mission]; const q=m.quiz[state.q]; const key=state.mission+'-'+state.q; if(state.answers[key]!==undefined) return; state.answers[key]=optIdx; if(optIdx===q.answer) state.points+=10; eng(); }
+function nextQ(){ const m=COURSE.missions[state.mission]; if(state.q<m.quiz.length-1){ state.q++; eng(); } else { state.screen='hub'; eng(); } }
+function finish(){ state.screen='end'; eng(); }
+function reset(){ location.reload(); }
+
+window.onload = eng;
+</script>
+</body>
+</html>
